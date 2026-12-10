@@ -7,6 +7,8 @@ import { errorHandler } from "./src/middleware/errorHandler.js";
 import { initDb } from "./src/config/initDB.js";
 import authRoutes from "./src/routes/authRoutes.js";
 import habitsRoutes from "./src/routes/habitsRoutes.js";
+import journalRoutes from "./src/routes/journalRoutes.js";
+import goalsRoutes from "./src/routes/goalsRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -30,14 +32,16 @@ app.get("/api/about", (req, res) => {
   res.json({
     project: "MindSpace",
     tagline: "Journal · Habits · Wellbeing",
-    version: "v0.1.0 (Sprint 1)",
+    version: "v0.2.0 (Sprint 2)",
   });
 });
 
 app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitsRoutes);
+app.use("/api/journal", journalRoutes);
+app.use("/api/goals", goalsRoutes);
 
-// these two must stay LAST so every route above is checked first
+
 app.use(notfound);
 app.use(errorHandler);
 

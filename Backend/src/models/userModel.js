@@ -48,3 +48,23 @@ RETURNING ${PUBLIC_COLUMNS}`,
   );
   return result.rows[0];
 }
+
+
+export async function updateUser(id, { name, theme_mode, ambience, daily_water_target }) {
+  const result = await pool.query(
+    `UPDATE users SET
+name = COALESCE($1, name),
+theme_mode = COALESCE($2, theme_mode),
+ambience = COALESCE($3, ambience),
+daily_water_target = COALESCE($4, daily_water_target)
+WHERE id = $5
+RETURNING ${PUBLIC_COLUMNS}`,
+    [name ?? null, theme_mode ?? null, ambience ?? null, daily_water_target ?? null, id],
+  );
+  return result.rows[0];
+}
+
+
+export async function deleteUser(id) {
+  await pool.query("DELETE FROM users WHERE id = $1", [id]);
+}
