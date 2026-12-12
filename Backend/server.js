@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
+import { corsMiddleware } from "./src/middleware/corsMiddleware.js";
 import { logger } from "./src/middleware/logger.js";
 import { notfound } from "./src/middleware/notfound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -13,6 +14,8 @@ import goalsRoutes from "./src/routes/goalsRoutes.js";
 const app = express();
 const PORT = process.env.PORT || 8000;
 
+// CORS must run before the routes so the React app (port 5173) can call this API with the login cookie
+app.use(corsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
