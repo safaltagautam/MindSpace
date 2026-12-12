@@ -40,7 +40,7 @@ export default function Register() {
 
         if (Object.keys(nextErrors).length > 0) return;
 
-        // Sprint 3 sends these details to the backend (POST /api/auth/register)
+        
         setNotice("Your details look good. Connecting this form to the backend is part of Sprint 3.");
     }
 

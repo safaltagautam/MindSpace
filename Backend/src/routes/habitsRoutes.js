@@ -15,7 +15,7 @@ const router = Router();
 router.use(requireAuth);
 
 router.get("/", getHabits);
-router.get("/week", getHabitsWeek); // must stay above "/:id"
+router.get("/week", getHabitsWeek);
 router.get("/:id", getHabitById);
 router.post("/", createHabit);
 router.put("/:id", updateHabit);

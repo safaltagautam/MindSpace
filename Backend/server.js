@@ -14,7 +14,7 @@ import goalsRoutes from "./src/routes/goalsRoutes.js";
 const app = express();
 const PORT = process.env.PORT || 8000;
 
-// CORS must run before the routes so the React app (port 5173) can call this API with the login cookie
+
 app.use(corsMiddleware);
 app.use(express.json());
 app.use(cookieParser());
