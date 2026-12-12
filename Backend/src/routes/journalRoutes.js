@@ -1,0 +1,21 @@
+import { Router } from "express";
+import {
+  getEntries,
+  getEntryById,
+  createEntry,
+  updateEntryById,
+  deleteEntry,
+} from "../controller/journalController.js";
+import { requireAuth } from "../middleware/auth.js";
+
+const router = Router();
+
+router.use(requireAuth);
+
+router.get("/", getEntries);
+router.get("/:id", getEntryById);
+router.post("/", createEntry);
+router.put("/:id", updateEntryById);
+router.delete("/:id", deleteEntry);
+
+export default router;

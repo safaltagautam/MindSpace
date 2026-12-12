@@ -3,6 +3,9 @@ import pg from "pg";
 
 const { Pool, Client } = pg;
 
+
+pg.types.setTypeParser(1082, (value) => value);
+
 const DB_NAME = process.env.DB_NAME;
 
 const serverConfig = {
