@@ -1,35 +1,52 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import AuthCard from "../components/auth/AuthCard.jsx";
 import RoleToggle from "../components/auth/RoleToggle.jsx";
 import Input from "../components/ui/Input.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Button from "../components/ui/Button.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { validateLogin } from "../utils/validators.js";
 
 export default function Login() {
     const [form, setForm] = useState({ role: "user", email: "", password: "" });
     const [errors, setErrors] = useState({});
-    const [notice, setNotice] = useState("");
+    const [serverError, setServerError] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const { login } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+    const registrationMessage = location.state?.message;
 
     function handleChange(event) {
         const { name, value } = event.target;
         setForm((current) => ({ ...current, [name]: value }));
         setErrors((current) => ({ ...current, [name]: undefined }));
-        setNotice("");
+        setServerError("");
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
         const nextErrors = validateLogin(form);
         setErrors(nextErrors);
-        setNotice("");
+        setServerError("");
 
         if (Object.keys(nextErrors).length > 0) return;
 
-        
-        setNotice("Your details look good. Connecting this form to the backend is part of Sprint 3.");
+        setSubmitting(true);
+        try {
+            await login({
+                email: form.email.trim(),
+                password: form.password,
+                role: form.role,
+            });
+            navigate(location.state?.from?.pathname || "/dashboard", { replace: true });
+        } catch (error) {
+            setServerError(error.message || "Unable to log in. Please try again.");
+        } finally {
+            setSubmitting(false);
+        }
     }
 
     return (
@@ -49,9 +66,14 @@ export default function Login() {
                 </>
             )}
         >
-            {notice && (
+            {registrationMessage && (
                 <div className="mb-3 rounded-2xl bg-brand-50 p-3 text-xs text-brand-900" role="status">
-                    {notice}
+                    {registrationMessage}
+                </div>
+            )}
+            {serverError && (
+                <div className="mb-3 rounded-2xl bg-red-50 p-3 text-xs text-red-800" role="alert">
+                    {serverError}
                 </div>
             )}
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
@@ -77,8 +99,8 @@ export default function Login() {
                     onChange={handleChange}
                     error={errors.password}
                 />
-                <Button type="submit" className="mt-1 w-full">
-                    Log in
+                <Button type="submit" className="mt-1 w-full" disabled={submitting}>
+                    {submitting ? "Logging in…" : "Log in"}
                 </Button>
             </form>
         </AuthCard>
