@@ -35,7 +35,7 @@ app.get("/api/about", (req, res) => {
   res.json({
     project: "MindSpace",
     tagline: "Journal · Habits · Wellbeing",
-    version: "v0.2.0 (Sprint 2)",
+    version: "v0.3.0 (Sprint 3)",
   });
 });
 
