@@ -23,7 +23,7 @@ export function validateRegister({
     confirmPassword = "",
     role = "user",
     adminCode = "",
-    acceptedTerms = false,
+    agree = false,
 }) {
     const errors = {};
 
@@ -51,8 +51,8 @@ export function validateRegister({
         errors.adminCode = "The admin code is required to create an admin account";
     }
 
-    if (!acceptedTerms) {
-        errors.acceptedTerms = "You must accept the Terms and Conditions to sign up";
+    if (!agree) {
+        errors.agree = "You must agree to the Terms and Conditions to sign up";
     }
 
     return errors;
