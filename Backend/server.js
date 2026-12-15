@@ -10,6 +10,10 @@ import authRoutes from "./src/routes/authRoutes.js";
 import habitsRoutes from "./src/routes/habitsRoutes.js";
 import journalRoutes from "./src/routes/journalRoutes.js";
 import goalsRoutes from "./src/routes/goalsRoutes.js";
+import waterRoutes from "./src/routes/waterRoutes.js";
+import statsRoutes from "./src/routes/statsRoutes.js";
+import quotesRoutes from "./src/routes/quotesRoutes.js";
+import adminRoutes from "./src/routes/adminRoutes.js";
 
 const app = express();
 const PORT = process.env.PORT || 8000;
@@ -35,7 +39,7 @@ app.get("/api/about", (req, res) => {
   res.json({
     project: "MindSpace",
     tagline: "Journal · Habits · Wellbeing",
-    version: "v0.3.0 (Sprint 3)",
+    version: "v0.4.0 (Sprint 4)",
   });
 });
 
@@ -43,6 +47,10 @@ app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitsRoutes);
 app.use("/api/journal", journalRoutes);
 app.use("/api/goals", goalsRoutes);
+app.use("/api/water", waterRoutes);
+app.use("/api/stats", statsRoutes);
+app.use("/api/quotes", quotesRoutes);
+app.use("/api/admin", adminRoutes);
 
 
 app.use(notfound);
