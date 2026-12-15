@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 @theme {
     --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
@@ -28,9 +27,74 @@
     --color-mood-3: #f3e3b4;
     --color-mood-4: #cbdcc3;
     --color-mood-5: #a9cfb8;
+
+    --color-line: rgb(0 0 0 / 0.05);
+    --color-quote: #e9e1f3;
+    --color-quote-ink: #5b4a78;
+    --color-danger: #b4483f;
 }
 
 body {
     background-color: var(--color-cream);
     color: var(--color-ink);
+}
+
+[data-theme="day"][data-ambience="sage-calm"] {
+    --color-cream: #e9f0eb;
+    --color-card: #f6faf7;
+    --color-field: #dde8e1;
+}
+
+[data-theme="day"][data-ambience="lavender-hush"] {
+    --color-cream: #f0ecf6;
+    --color-card: #faf8fd;
+    --color-field: #e6e0ef;
+    --color-brand-50: #ebe5f4;
+    --color-brand-100: #ddd3ec;
+    --color-brand-500: #9a88bd;
+    --color-brand-600: #8672ad;
+    --color-brand-700: #66548a;
+    --color-quote: #e2dcef;
+}
+
+[data-theme="night"] {
+    --color-cream: #131a17;
+    --color-card: #1c2420;
+    --color-field: #26302b;
+    --color-brand-50: #243129;
+    --color-brand-100: #2d3d33;
+    --color-brand-500: #7fb89a;
+    --color-brand-600: #8fc7a9;
+    --color-brand-700: #9fd1b5;
+    --color-brand-900: #cfe3d7;
+    --color-ink: #e6efe9;
+    --color-ink-soft: #9fb3a8;
+    --color-water: #7a9bb5;
+    --color-water-track: #26343d;
+    --color-mood-1: #8c5252;
+    --color-mood-2: #a8693f;
+    --color-mood-3: #8f8a43;
+    --color-mood-4: #5c8a63;
+    --color-mood-5: #3f7a55;
+    --color-line: rgb(255 255 255 / 0.07);
+    --color-quote: #2e2740;
+    --color-quote-ink: #d3c6ee;
+    --color-danger: #e08a82;
+}
+
+[data-theme="night"][data-ambience="soft-cream"] {
+    --color-cream: #1a1815;
+    --color-card: #24211c;
+    --color-field: #2e2a24;
+}
+
+[data-theme="night"][data-ambience="lavender-hush"] {
+    --color-cream: #17141f;
+    --color-card: #211d2c;
+    --color-field: #2b2639;
+    --color-brand-50: #2a2438;
+    --color-brand-100: #352d48;
+    --color-brand-500: #a898cc;
+    --color-brand-600: #b7a9d8;
+    --color-brand-700: #c5b9e2;
 }
