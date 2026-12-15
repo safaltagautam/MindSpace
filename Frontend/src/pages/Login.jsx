@@ -36,12 +36,16 @@ export default function Login() {
 
         setSubmitting(true);
         try {
-            await login({
+            const response = await login({
                 email: form.email.trim(),
                 password: form.password,
                 role: form.role,
             });
-            navigate(location.state?.from?.pathname || "/dashboard", { replace: true });
+            const isAdmin = response.user?.role === "admin";
+            const home = isAdmin ? "/admin" : "/dashboard";
+            const from = location.state?.from?.pathname;
+            const allowed = from && from.startsWith("/admin") === isAdmin && from !== "/login";
+            navigate(allowed ? from : home, { replace: true });
         } catch (error) {
             setServerError(error.message || "Unable to log in. Please try again.");
         } finally {
