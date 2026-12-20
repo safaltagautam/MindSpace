@@ -47,7 +47,6 @@ export default function Register() {
             confirmPassword: form.confirmPassword,
             role: form.role,
         };
-        
         if (form.role === "admin") {
             details.adminCode = form.adminCode.trim();
         }
@@ -68,7 +67,7 @@ export default function Register() {
 
     return (
         <AuthCard
-            subtitle="Create your account"
+            subtitle={form.role === "admin" ? "Create an admin account" : "Create your account"}
             footer={(
                 <>
                     <p>

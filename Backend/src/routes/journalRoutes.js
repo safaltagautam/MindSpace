@@ -6,11 +6,11 @@ import {
   updateEntryById,
   deleteEntry,
 } from "../controller/journalController.js";
-import { requireAuth } from "../middleware/auth.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requireRole("user"));
 
 router.get("/", getEntries);
 router.get("/:id", getEntryById);

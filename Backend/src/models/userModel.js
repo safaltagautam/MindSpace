@@ -68,3 +68,12 @@ RETURNING ${PUBLIC_COLUMNS}`,
 export async function deleteUser(id) {
   await pool.query("DELETE FROM users WHERE id = $1", [id]);
 }
+
+export async function upsertAdmin(name, email, passwordHash) {
+  await pool.query(
+    `INSERT INTO users (name, email, password_hash, role)
+VALUES ($1, $2, $3, 'admin')
+ON CONFLICT (email) DO UPDATE SET role = 'admin'`,
+    [name, email, passwordHash],
+  );
+}

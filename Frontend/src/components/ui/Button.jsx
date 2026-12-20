@@ -3,6 +3,8 @@ const variants = {
     light: "bg-white text-ink hover:bg-brand-50 focus-visible:ring-brand-500",
     outline: "border border-brand-500 text-brand-700 hover:bg-brand-50 focus-visible:ring-brand-500",
     ghost: "text-ink-soft hover:bg-black/5 focus-visible:ring-brand-500",
+    soft: "bg-brand-50 text-brand-700 hover:bg-brand-100 focus-visible:ring-brand-500",
+    danger: "bg-danger text-white hover:opacity-90 focus-visible:ring-danger",
 };
 
 export default function Button({

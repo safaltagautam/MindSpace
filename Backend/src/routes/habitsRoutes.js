@@ -8,11 +8,11 @@ import {
   deleteHabit,
   logHabit,
 } from "../controller/habitsController.js";
-import { requireAuth } from "../middleware/auth.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requireRole("user"));
 
 router.get("/", getHabits);
 router.get("/week", getHabitsWeek);

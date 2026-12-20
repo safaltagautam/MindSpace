@@ -6,11 +6,11 @@ import {
   updateGoalById,
   deleteGoal,
 } from "../controller/goalsController.js";
-import { requireAuth } from "../middleware/auth.js";
+import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();
 
-router.use(requireAuth);
+router.use(requireAuth, requireRole("user"));
 
 router.get("/", getGoals);
 router.get("/:id", getGoalById);

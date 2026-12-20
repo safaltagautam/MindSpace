@@ -161,3 +161,52 @@ export function validateProfile(body) {
   }
   return null;
 }
+
+export const AUDIENCES = ["all", "active"];
+export const QUOTE_STATUSES = ["published", "draft"];
+export const USER_STATUSES = ["active", "reported"];
+
+export function validateWater(body, isUpdate = false) {
+  const { glasses, log_date } = body ?? {};
+  if (isUpdate && glasses === undefined) {
+    return "Glasses is required";
+  }
+  if (glasses !== undefined && (!Number.isInteger(glasses) || glasses < 1 || glasses > 30)) {
+    return "Glasses must be a whole number from 1 to 30";
+  }
+  if (log_date !== undefined && !isValidDate(log_date)) {
+    return "log_date must be a real date like 2026-12-09";
+  }
+  return null;
+}
+
+export function validateQuote(body, isUpdate = false) {
+  const { quote_text, author, audience, status } = body ?? {};
+  if (!isUpdate && typeof quote_text !== "string") {
+    return "Quote text is required";
+  }
+  if (quote_text !== undefined) {
+    const length = typeof quote_text === "string" ? quote_text.trim().length : 0;
+    if (length < 5 || length > 500) {
+      return "Quote must be 5 to 500 characters";
+    }
+  }
+  if (author !== undefined && (typeof author !== "string" || author.trim().length > 100)) {
+    return "Author must be text up to 100 characters";
+  }
+  if (audience !== undefined && !AUDIENCES.includes(audience)) {
+    return "Audience must be all or active";
+  }
+  if (status !== undefined && !QUOTE_STATUSES.includes(status)) {
+    return "Status must be published or draft";
+  }
+  return null;
+}
+
+export function validateUserStatus(body) {
+  const { status } = body ?? {};
+  if (!USER_STATUSES.includes(status)) {
+    return "Status must be active or reported";
+  }
+  return null;
+}
