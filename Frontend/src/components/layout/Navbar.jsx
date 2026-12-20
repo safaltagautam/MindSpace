@@ -8,7 +8,6 @@ export default function Navbar() {
     const navigate = useNavigate();
 
     async function handleLogout() {
-        
         navigate("/", { replace: true });
         try {
             await logout();
@@ -41,7 +40,7 @@ export default function Navbar() {
                                 Hi, {user.name}
                             </span>
                             <NavLink
-                                to="/dashboard"
+                                to={user.role === "admin" ? "/admin" : "/dashboard"}
                                 className={({ isActive }) => `text-sm font-semibold hover:text-brand-700 ${isActive ? "text-brand-700" : "text-ink"}`}
                             >
                                 Dashboard
