@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import AuthCard from "../components/auth/AuthCard.jsx";
-import RoleToggle from "../components/auth/RoleToggle.jsx";
 import Input from "../components/ui/Input.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Button from "../components/ui/Button.jsx";
@@ -11,12 +10,10 @@ import { validateRegister } from "../utils/validators.js";
 
 export default function Register() {
     const [form, setForm] = useState({
-        role: "user",
         name: "",
         email: "",
         password: "",
         confirmPassword: "",
-        adminCode: "",
         agree: false,
     });
     const [errors, setErrors] = useState({});
@@ -45,11 +42,7 @@ export default function Register() {
             email: form.email.trim(),
             password: form.password,
             confirmPassword: form.confirmPassword,
-            role: form.role,
         };
-        if (form.role === "admin") {
-            details.adminCode = form.adminCode.trim();
-        }
 
         setSubmitting(true);
         try {
@@ -67,7 +60,7 @@ export default function Register() {
 
     return (
         <AuthCard
-            subtitle={form.role === "admin" ? "Create an admin account" : "Create your account"}
+            subtitle="Create your account"
             footer={(
                 <>
                     <p>
@@ -88,7 +81,6 @@ export default function Register() {
                 </div>
             )}
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
-                <RoleToggle value={form.role} onChange={handleChange} />
                 <Input
                     id="name"
                     name="name"
@@ -130,18 +122,6 @@ export default function Register() {
                     onChange={handleChange}
                     error={errors.confirmPassword}
                 />
-                {form.role === "admin" && (
-                    <PasswordInput
-                        id="adminCode"
-                        name="adminCode"
-                        label="Admin code"
-                        placeholder="Code from the project owner"
-                        autoComplete="off"
-                        value={form.adminCode}
-                        onChange={handleChange}
-                        error={errors.adminCode}
-                    />
-                )}
                 <div>
                     <div className="flex items-start gap-2">
                         <input
