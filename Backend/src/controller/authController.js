@@ -25,15 +25,7 @@ export async function register(req, res) {
   }
   const name = req.body.name.trim();
   const email = req.body.email.trim().toLowerCase();
-  const role = req.body.role ?? "user";
-
-  
-  if (role === "admin") {
-    const code = process.env.ADMIN_SIGNUP_CODE;
-    if (!code || req.body.adminCode !== code) {
-      throw new AppError("Invalid admin code", 403);
-    }
-  }
+  const role = "user";
 
   const existing = await findByEmail(email);
   if (existing) {
@@ -84,7 +76,6 @@ export function me(req, res) {
   res.json({ user: req.user });
 }
 
-
 export async function updateMe(req, res) {
   const error = validateProfile(req.body);
   if (error) {
@@ -97,7 +88,6 @@ export async function updateMe(req, res) {
   const user = await updateUser(req.user.id, data);
   res.json({ message: "Profile updated", user });
 }
-
 
 export async function deleteMe(req, res) {
   const password = req.body?.password;
