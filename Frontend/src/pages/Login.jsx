@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import AuthCard from "../components/auth/AuthCard.jsx";
-import RoleToggle from "../components/auth/RoleToggle.jsx";
 import Input from "../components/ui/Input.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Button from "../components/ui/Button.jsx";
@@ -10,7 +9,7 @@ import { useAuth } from "../context/AuthContext.jsx";
 import { validateLogin } from "../utils/validators.js";
 
 export default function Login() {
-    const [form, setForm] = useState({ role: "user", email: "", password: "" });
+    const [form, setForm] = useState({ email: "", password: "" });
     const [errors, setErrors] = useState({});
     const [serverError, setServerError] = useState("");
     const [submitting, setSubmitting] = useState(false);
@@ -39,7 +38,6 @@ export default function Login() {
             const response = await login({
                 email: form.email.trim(),
                 password: form.password,
-                role: form.role,
             });
             const isAdmin = response.user?.role === "admin";
             const home = isAdmin ? "/admin" : "/dashboard";
@@ -81,7 +79,6 @@ export default function Login() {
                 </div>
             )}
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-3.5">
-                <RoleToggle value={form.role} onChange={handleChange} />
                 <Input
                     id="email"
                     name="email"
