@@ -1,18 +1,18 @@
 import { useCallback, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import GoalList from "../../components/journal/GoalList.jsx";
-import JournalForm from "../../components/journal/JournalForm.jsx";
-import QuoteCard from "../../components/quotes/QuoteCard.jsx";
-import Alert from "../../components/ui/Alert.jsx";
-import Card from "../../components/ui/Card.jsx";
-import Input from "../../components/ui/Input.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { listEntries } from "../../api/journalService.js";
-import { getQuoteOfTheDay } from "../../api/statsService.js";
-import { MOOD_COLORS, MOODS } from "../../utils/constants.js";
-import { formatDate, todayString } from "../../utils/dates.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import GoalList from "../components/journal/GoalList.jsx";
+import JournalForm from "../components/journal/JournalForm.jsx";
+import QuoteCard from "../components/quotes/QuoteCard.jsx";
+import Alert from "../components/ui/Alert.jsx";
+import Card from "../components/ui/Card.jsx";
+import Input from "../components/ui/Input.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { listEntries } from "../api/journalService.js";
+import { getQuoteOfTheDay } from "../api/statsService.js";
+import { MOOD_COLORS, MOODS } from "../utils/constants.js";
+import { formatDate, todayString } from "../utils/dates.js";
 
 export default function JournalPage() {
     const [params, setParams] = useSearchParams();

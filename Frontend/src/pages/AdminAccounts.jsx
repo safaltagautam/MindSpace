@@ -1,14 +1,14 @@
 import { useCallback, useState } from "react";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import Alert from "../../components/ui/Alert.jsx";
-import Button from "../../components/ui/Button.jsx";
-import Card from "../../components/ui/Card.jsx";
-import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
-import Input from "../../components/ui/Input.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { deleteUser, listUsers, setUserStatus } from "../../api/adminService.js";
-import { formatDate } from "../../utils/dates.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import Alert from "../components/ui/Alert.jsx";
+import Button from "../components/ui/Button.jsx";
+import Card from "../components/ui/Card.jsx";
+import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
+import Input from "../components/ui/Input.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { deleteUser, listUsers, setUserStatus } from "../api/adminService.js";
+import { formatDate } from "../utils/dates.js";
 
 export default function AdminAccounts() {
     const [search, setSearch] = useState("");

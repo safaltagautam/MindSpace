@@ -1,15 +1,15 @@
 import { useCallback, useState } from "react";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import WaterRing from "../../components/water/WaterRing.jsx";
-import Alert from "../../components/ui/Alert.jsx";
-import Button from "../../components/ui/Button.jsx";
-import Card from "../../components/ui/Card.jsx";
-import Icon from "../../components/ui/Icon.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { addWater, deleteWater, getWaterDay, updateWater } from "../../api/waterService.js";
-import { formatTime, todayString } from "../../utils/dates.js";
-import { validateGlasses } from "../../utils/validators.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import WaterRing from "../components/water/WaterRing.jsx";
+import Alert from "../components/ui/Alert.jsx";
+import Button from "../components/ui/Button.jsx";
+import Card from "../components/ui/Card.jsx";
+import Icon from "../components/ui/Icon.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { addWater, deleteWater, getWaterDay, updateWater } from "../api/waterService.js";
+import { formatTime, todayString } from "../utils/dates.js";
+import { validateGlasses } from "../utils/validators.js";
 
 export default function WaterPage() {
     const today = todayString();

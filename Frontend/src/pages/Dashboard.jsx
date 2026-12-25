@@ -1,74 +1,105 @@
-import Container from "../components/layout/Container.jsx";
+import { Link } from "react-router-dom";
+import AccountStrip from "../components/app/AccountStrip.jsx";
+import QuoteCard from "../components/quotes/QuoteCard.jsx";
 import Card from "../components/ui/Card.jsx";
+import Icon from "../components/ui/Icon.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
 import { useAuth } from "../hooks/useAuth.js";
+import { useApi } from "../hooks/useApi.js";
+import { getQuoteOfTheDay, getSummary } from "../api/statsService.js";
 
-function formatCreatedAt(value) {
-    if (!value) return "Not provided";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "Not available";
-    return date.toLocaleString(undefined, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-    });
+function greeting() {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 18) return "Good afternoon";
+    return "Good evening";
 }
 
-const themeNames = { day: "Day mode", night: "Night mode" };
-const ambienceNames = {
-    "soft-cream": "Soft cream",
-    "sage-calm": "Sage calm",
-    "lavender-hush": "Lavender hush",
-};
-
-function Field({ label, children, className = "" }) {
+function HubCard({ to, icon, title, detail }) {
     return (
-        <Card>
-            <p className="text-xs font-medium text-ink-soft">{label}</p>
-            <p className={`mt-2 break-words font-semibold text-ink ${className}`}>{children}</p>
-        </Card>
+        <Link to={to} className="group block h-full">
+            <Card className="h-full transition group-hover:-translate-y-0.5 group-hover:ring-brand-500">
+                <span className="inline-flex rounded-xl bg-brand-50 p-2.5 text-brand-700">
+                    <Icon name={icon} />
+                </span>
+                <h2 className="mt-4 text-base font-bold text-ink">{title}</h2>
+                <p className="mt-1 text-sm text-ink-soft">{detail}</p>
+            </Card>
+        </Link>
     );
 }
 
 export default function Dashboard() {
     const { user } = useAuth();
+    const summary = useApi(getSummary);
+    const quote = useApi(getQuoteOfTheDay);
+    const stats = summary.data;
 
     return (
-        <section className="py-8 sm:py-12">
-            <Container>
-                <div className="mb-8">
-                    <p className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">
-                        Dashboard
-                    </p>
-                    <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                        Welcome, {user?.name || "friend"}
+        <div className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+                        {greeting()}, {user?.name}
                     </h1>
-                    <p className="mt-2 text-sm text-ink-soft">Your account information is shown below.</p>
+                    <p className="mt-1 text-sm text-ink-soft">What would you like to look after today?</p>
                 </div>
+                {stats && (
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700">
+                        <Icon name="flame" className="h-4 w-4" />
+                        {stats.streak}-day active streak
+                    </span>
+                )}
+            </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <Field label="Name" className="text-xl">{user?.name || "—"}</Field>
-                    <Field label="Role" className="text-xl capitalize">{user?.role || "—"}</Field>
-                    <Field label="Account created" className="text-base">{formatCreatedAt(user?.created_at)}</Field>
-                    <Field label="Email address" className="text-base">{user?.email || "—"}</Field>
-                    <Field label="User ID" className="text-base">{user?.id ?? "—"}</Field>
-                    <Field label="Daily water target" className="text-base">
-                        {user?.daily_water_target ? `${user.daily_water_target} glasses` : "—"}
-                    </Field>
-                    <Field label="Appearance" className="text-base">
-                        {themeNames[user?.theme_mode] || "—"}
-                    </Field>
-                    <Field label="Ambience" className="text-base">
-                        {ambienceNames[user?.ambience] || "—"}
-                    </Field>
-                </div>
+            <AccountStrip />
 
-                <p className="mt-8 text-xs text-ink-soft">
-                    These details are loaded from your protected MindSpace account. Journal, habits, goals and water
-                    pages arrive in the next sprints.
-                </p>
-            </Container>
-        </section>
+            <LoadingState loading={summary.loading} error={summary.error}>
+                {stats && (
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        <HubCard
+                            to="/journal"
+                            icon="journal"
+                            title="Daily Journal"
+                            detail={`${stats.total_entries} total ${stats.total_entries === 1 ? "entry" : "entries"}`}
+                        />
+                        <HubCard
+                            to="/habits"
+                            icon="habits"
+                            title="Habit Tracker"
+                            detail={`${stats.weekly_habit_percent}% weekly completion`}
+                        />
+                        <HubCard
+                            to="/water"
+                            icon="water"
+                            title="Water Tracker"
+                            detail={`Daily goal: ${stats.daily_water_target} glasses`}
+                        />
+                        <HubCard
+                            to="/calendar"
+                            icon="calendar"
+                            title="Mood Calendar"
+                            detail="See your month at a glance"
+                        />
+                        <HubCard
+                            to="/stats"
+                            icon="stats"
+                            title="Weekly Stats"
+                            detail="Mood, water and habits together"
+                        />
+                        <HubCard
+                            to="/profile"
+                            icon="profile"
+                            title="Profile & Settings"
+                            detail="Appearance, ambience and account"
+                        />
+                    </div>
+                )}
+            </LoadingState>
+
+            <LoadingState loading={quote.loading} error={quote.error}>
+                <QuoteCard quote={quote.data?.quote} />
+            </LoadingState>
+        </div>
     );
 }

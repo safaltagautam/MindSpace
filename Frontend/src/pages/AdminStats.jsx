@@ -1,12 +1,12 @@
 import { useCallback, useState } from "react";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import BarChart from "../../components/stats/BarChart.jsx";
-import Card from "../../components/ui/Card.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import WeekNav from "../../components/ui/WeekNav.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { getAdminWeeklyStats } from "../../api/adminService.js";
-import { addDays, mondayOf, todayString } from "../../utils/dates.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import BarChart from "../components/stats/BarChart.jsx";
+import Card from "../components/ui/Card.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import WeekNav from "../components/ui/WeekNav.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { getAdminWeeklyStats } from "../api/adminService.js";
+import { addDays, mondayOf, todayString } from "../utils/dates.js";
 
 function StatCard({ label, value, unit }) {
     return (

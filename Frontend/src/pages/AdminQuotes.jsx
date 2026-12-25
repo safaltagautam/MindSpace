@@ -1,18 +1,18 @@
 import { useState } from "react";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import Alert from "../../components/ui/Alert.jsx";
-import Button from "../../components/ui/Button.jsx";
-import Card from "../../components/ui/Card.jsx";
-import ChoiceGroup from "../../components/ui/ChoiceGroup.jsx";
-import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
-import Icon from "../../components/ui/Icon.jsx";
-import Input from "../../components/ui/Input.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import Textarea from "../../components/ui/Textarea.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { createQuote, deleteQuote, listQuotes, updateQuote } from "../../api/adminService.js";
-import { formatDate } from "../../utils/dates.js";
-import { validateQuote } from "../../utils/validators.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import Alert from "../components/ui/Alert.jsx";
+import Button from "../components/ui/Button.jsx";
+import Card from "../components/ui/Card.jsx";
+import ChoiceGroup from "../components/ui/ChoiceGroup.jsx";
+import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
+import Icon from "../components/ui/Icon.jsx";
+import Input from "../components/ui/Input.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import Textarea from "../components/ui/Textarea.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { createQuote, deleteQuote, listQuotes, updateQuote } from "../api/adminService.js";
+import { formatDate } from "../utils/dates.js";
+import { validateQuote } from "../utils/validators.js";
 
 const AUDIENCES = [
     { value: "all", label: "All users" },

@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import Card from "../../components/ui/Card.jsx";
-import Icon from "../../components/ui/Icon.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { listEntries } from "../../api/journalService.js";
-import { MOOD_COLORS, MOODS, WEEKDAYS } from "../../utils/constants.js";
-import { monthRange, toDateString, todayString } from "../../utils/dates.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import Card from "../components/ui/Card.jsx";
+import Icon from "../components/ui/Icon.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { listEntries } from "../api/journalService.js";
+import { MOOD_COLORS, MOODS, WEEKDAYS } from "../utils/constants.js";
+import { monthRange, toDateString, todayString } from "../utils/dates.js";
 
 export default function CalendarPage() {
     const today = todayString();

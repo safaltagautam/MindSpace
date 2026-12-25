@@ -1,18 +1,18 @@
 import { useCallback, useState } from "react";
-import PageHeader from "../../components/app/PageHeader.jsx";
-import HabitRow from "../../components/habits/HabitRow.jsx";
-import Alert from "../../components/ui/Alert.jsx";
-import Button from "../../components/ui/Button.jsx";
-import Card from "../../components/ui/Card.jsx";
-import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
-import Input from "../../components/ui/Input.jsx";
-import LoadingState from "../../components/ui/LoadingState.jsx";
-import WeekNav from "../../components/ui/WeekNav.jsx";
-import { useApi } from "../../hooks/useApi.js";
-import { createHabit, deleteHabit, getHabitWeek, renameHabit, setHabitLog } from "../../api/habitService.js";
-import { WEEKDAYS } from "../../utils/constants.js";
-import { addDays, mondayOf, todayString } from "../../utils/dates.js";
-import { validateHabitName } from "../../utils/validators.js";
+import PageHeader from "../components/app/PageHeader.jsx";
+import HabitRow from "../components/habits/HabitRow.jsx";
+import Alert from "../components/ui/Alert.jsx";
+import Button from "../components/ui/Button.jsx";
+import Card from "../components/ui/Card.jsx";
+import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
+import Input from "../components/ui/Input.jsx";
+import LoadingState from "../components/ui/LoadingState.jsx";
+import WeekNav from "../components/ui/WeekNav.jsx";
+import { useApi } from "../hooks/useApi.js";
+import { createHabit, deleteHabit, getHabitWeek, renameHabit, setHabitLog } from "../api/habitService.js";
+import { WEEKDAYS } from "../utils/constants.js";
+import { addDays, mondayOf, todayString } from "../utils/dates.js";
+import { validateHabitName } from "../utils/validators.js";
 
 export default function HabitsPage() {
     const today = todayString();
