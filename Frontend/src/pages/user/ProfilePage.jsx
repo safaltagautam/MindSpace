@@ -10,7 +10,7 @@ import Input from "../../components/ui/Input.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
 import PasswordInput from "../../components/ui/PasswordInput.jsx";
 import Toggle from "../../components/ui/Toggle.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../hooks/useAuth.js";
 import { useApi } from "../../hooks/useApi.js";
 import { deleteAccount, updateProfile } from "../../api/authService.js";
 import { getSummary } from "../../api/statsService.js";

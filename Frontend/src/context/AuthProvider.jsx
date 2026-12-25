@@ -1,19 +1,16 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
     getCurrentUser,
     loginUser,
     logoutUser,
     registerUser,
 } from "../api/authService.js";
-
-const AuthContext = createContext(null);
-
+import { AuthContext } from "./AuthContext.js";
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
 
-    
     const refreshUser = useCallback(async () => {
         try {
             const response = await getCurrentUser();
@@ -46,7 +43,7 @@ export function AuthProvider({ children }) {
 
     const login = useCallback(async (credentials) => {
         const response = await loginUser(credentials);
-        
+
         let account;
         try {
             account = await getCurrentUser();
@@ -81,13 +78,4 @@ export function AuthProvider({ children }) {
     }), [user, isLoading, login, register, logout, refreshUser]);
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useAuth() {
-    const context = useContext(AuthContext);
-    if (!context) {
-        throw new Error("useAuth must be used inside AuthProvider");
-    }
-    return context;
 }

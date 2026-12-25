@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Container from "../components/layout/Container.jsx";
 import Button from "../components/ui/Button.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function Forbidden() {
     const { user } = useAuth();

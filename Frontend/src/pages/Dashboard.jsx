@@ -1,6 +1,6 @@
 import Container from "../components/layout/Container.jsx";
 import Card from "../components/ui/Card.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 function formatCreatedAt(value) {
     if (!value) return "Not provided";

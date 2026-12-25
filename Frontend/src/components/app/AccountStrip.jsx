@@ -1,5 +1,5 @@
 import Card from "../ui/Card.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../hooks/useAuth.js";
 import { formatDateTime } from "../../utils/dates.js";
 
 export default function AccountStrip() {

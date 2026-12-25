@@ -4,7 +4,7 @@ import QuoteCard from "../../components/quotes/QuoteCard.jsx";
 import Card from "../../components/ui/Card.jsx";
 import Icon from "../../components/ui/Icon.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../hooks/useAuth.js";
 import { useApi } from "../../hooks/useApi.js";
 import { getQuoteOfTheDay, getSummary } from "../../api/statsService.js";
 

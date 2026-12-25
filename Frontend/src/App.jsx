@@ -7,7 +7,7 @@ import {
     useLocation,
 } from "react-router-dom";
 
-import { AuthProvider } from "./context/AuthContext.jsx";
+import { AuthProvider } from "./context/AuthProvider.jsx";
 import Layout from "./components/layout/Layout.jsx";
 import AuthLayout from "./components/layout/AuthLayout.jsx";
 import Home from "./pages/Home.jsx";

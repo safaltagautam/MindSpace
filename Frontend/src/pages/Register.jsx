@@ -5,7 +5,7 @@ import AuthCard from "../components/auth/AuthCard.jsx";
 import Input from "../components/ui/Input.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Button from "../components/ui/Button.jsx";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import { validateRegister } from "../utils/validators.js";
 
 export default function Register() {
