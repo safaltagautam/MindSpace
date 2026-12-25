@@ -5,7 +5,7 @@ import {
   createWaterLog,
   updateWaterLogById,
   deleteWaterLog,
-} from "../controller/waterController.js";
+} from "../controllers/waterController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();

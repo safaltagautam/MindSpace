@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getSummary, getWeeklyStats } from "../controller/statsController.js";
+import { getSummary, getWeeklyStats } from "../controllers/statsController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();

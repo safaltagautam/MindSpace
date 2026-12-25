@@ -7,7 +7,7 @@ import {
   updateHabit,
   deleteHabit,
   logHabit,
-} from "../controller/habitsController.js";
+} from "../controllers/habitsController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();

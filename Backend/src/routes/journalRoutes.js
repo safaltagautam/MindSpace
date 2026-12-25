@@ -5,7 +5,7 @@ import {
   createEntry,
   updateEntryById,
   deleteEntry,
-} from "../controller/journalController.js";
+} from "../controllers/journalController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();

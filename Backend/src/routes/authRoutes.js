@@ -6,7 +6,7 @@ import {
   me,
   updateMe,
   deleteMe,
-} from "../controller/authController.js";
+} from "../controllers/authController.js";
 import { requireAuth } from "../middleware/auth.js";
 const router = Router();
 

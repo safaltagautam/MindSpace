@@ -5,7 +5,7 @@ import {
   createGoal,
   updateGoalById,
   deleteGoal,
-} from "../controller/goalsController.js";
+} from "../controllers/goalsController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();
