@@ -5,7 +5,7 @@ import Card from "../../components/ui/Card.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
 import WeekNav from "../../components/ui/WeekNav.jsx";
 import { useApi } from "../../hooks/useApi.js";
-import { getAdminWeeklyStats } from "../../services/adminService.js";
+import { getAdminWeeklyStats } from "../../api/adminService.js";
 import { addDays, mondayOf, todayString } from "../../utils/dates.js";
 
 function StatCard({ label, value, unit }) {

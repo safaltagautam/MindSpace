@@ -5,7 +5,7 @@ import Card from "../../components/ui/Card.jsx";
 import Icon from "../../components/ui/Icon.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
 import { useApi } from "../../hooks/useApi.js";
-import { listEntries } from "../../services/journalService.js";
+import { listEntries } from "../../api/journalService.js";
 import { MOOD_COLORS, MOODS, WEEKDAYS } from "../../utils/constants.js";
 import { monthRange, toDateString, todayString } from "../../utils/dates.js";
 

@@ -6,7 +6,7 @@ import Icon from "../../components/ui/Icon.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useApi } from "../../hooks/useApi.js";
-import { getQuoteOfTheDay, getSummary } from "../../services/statsService.js";
+import { getQuoteOfTheDay, getSummary } from "../../api/statsService.js";
 
 function greeting() {
     const hour = new Date().getHours();

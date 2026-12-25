@@ -5,7 +5,7 @@ import Card from "../../components/ui/Card.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
 import Button from "../../components/ui/Button.jsx";
 import { useApi } from "../../hooks/useApi.js";
-import { getOverview } from "../../services/adminService.js";
+import { getOverview } from "../../api/adminService.js";
 import { formatDate } from "../../utils/dates.js";
 
 function StatCard({ label, value, unit }) {

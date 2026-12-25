@@ -3,7 +3,7 @@ import Alert from "../ui/Alert.jsx";
 import Button from "../ui/Button.jsx";
 import Textarea from "../ui/Textarea.jsx";
 import MoodSelector from "./MoodSelector.jsx";
-import { createEntry, deleteEntry, updateEntry } from "../../services/journalService.js";
+import { createEntry, deleteEntry, updateEntry } from "../../api/journalService.js";
 import { validateJournalEntry } from "../../utils/validators.js";
 
 export default function JournalForm({ date, entry, onSaved }) {

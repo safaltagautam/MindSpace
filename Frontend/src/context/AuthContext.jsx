@@ -4,7 +4,7 @@ import {
     loginUser,
     logoutUser,
     registerUser,
-} from "../services/authService.js";
+} from "../api/authService.js";
 
 const AuthContext = createContext(null);
 

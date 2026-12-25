@@ -7,7 +7,7 @@ import ConfirmDialog from "../../components/ui/ConfirmDialog.jsx";
 import Input from "../../components/ui/Input.jsx";
 import LoadingState from "../../components/ui/LoadingState.jsx";
 import { useApi } from "../../hooks/useApi.js";
-import { deleteUser, listUsers, setUserStatus } from "../../services/adminService.js";
+import { deleteUser, listUsers, setUserStatus } from "../../api/adminService.js";
 import { formatDate } from "../../utils/dates.js";
 
 export default function AdminAccounts() {

@@ -5,7 +5,7 @@ import Icon from "../ui/Icon.jsx";
 import Input from "../ui/Input.jsx";
 import LoadingState from "../ui/LoadingState.jsx";
 import { useApi } from "../../hooks/useApi.js";
-import { createGoal, deleteGoal, listGoals, updateGoal } from "../../services/goalService.js";
+import { createGoal, deleteGoal, listGoals, updateGoal } from "../../api/goalService.js";
 import { PRIORITIES } from "../../utils/constants.js";
 import { validateGoalTitle } from "../../utils/validators.js";
 
