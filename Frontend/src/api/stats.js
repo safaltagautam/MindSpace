@@ -1,4 +1,4 @@
-import { request } from "./api.js";
+import { request } from "./client.js";
 
 export function getSummary() {
     return request("/api/stats/summary");

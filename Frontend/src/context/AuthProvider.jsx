@@ -4,7 +4,7 @@ import {
     loginUser,
     logoutUser,
     registerUser,
-} from "../api/authService.js";
+} from "../api/auth.js";
 import { AuthContext } from "./AuthContext.js";
 
 export function AuthProvider({ children }) {

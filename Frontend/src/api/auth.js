@@ -1,4 +1,4 @@
-import { request } from "./api.js";
+import { request } from "./client.js";
 
 export function registerUser(form) {
     return request("/api/auth/register", { method: "POST", body: form });

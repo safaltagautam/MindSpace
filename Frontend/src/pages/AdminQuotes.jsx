@@ -10,7 +10,7 @@ import Input from "../components/ui/Input.jsx";
 import LoadingState from "../components/ui/LoadingState.jsx";
 import Textarea from "../components/ui/Textarea.jsx";
 import { useApi } from "../hooks/useApi.js";
-import { createQuote, deleteQuote, listQuotes, updateQuote } from "../api/adminService.js";
+import { createQuote, deleteQuote, listQuotes, updateQuote } from "../api/admin.js";
 import { formatDate } from "../utils/dates.js";
 import { validateQuote } from "../utils/validators.js";
 

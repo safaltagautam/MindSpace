@@ -1,4 +1,4 @@
-import { request } from "./api.js";
+import { request } from "./client.js";
 
 export function listEntries(params) {
     return request("/api/journal", { params });

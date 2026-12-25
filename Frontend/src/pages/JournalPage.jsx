@@ -9,8 +9,8 @@ import Card from "../components/ui/Card.jsx";
 import Input from "../components/ui/Input.jsx";
 import LoadingState from "../components/ui/LoadingState.jsx";
 import { useApi } from "../hooks/useApi.js";
-import { listEntries } from "../api/journalService.js";
-import { getQuoteOfTheDay } from "../api/statsService.js";
+import { listEntries } from "../api/journal.js";
+import { getQuoteOfTheDay } from "../api/stats.js";
 import { MOOD_COLORS, MOODS } from "../utils/constants.js";
 import { formatDate, todayString } from "../utils/dates.js";
 
