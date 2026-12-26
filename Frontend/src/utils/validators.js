@@ -130,3 +130,36 @@ export function validateProfile({ name = "", daily_water_target }) {
 
     return errors;
 }
+
+
+
+const AVATAR_TYPES = ["image/jpeg", "image/png"];
+const AVATAR_MAX_SIZE = 2 * 1024 * 1024; // 2 MB, same limit as the backend
+
+// Checks a chosen image BEFORE it is uploaded, so the user gets an instant message.
+// The backend checks again, because the browser can never be fully trusted.
+export function validateImageFile(file) {
+    if (!file) return "";
+    if (!AVATAR_TYPES.includes(file.type)) {
+             return "Choose a JPG or PNG image";
+    }
+    if (file.size > AVATAR_MAX_SIZE) {
+        return "The image must be smaller than 2 MB";
+    }
+    return "";
+}
+
+export function validateSavedNote(note = "") {
+    if (note.trim().length > 300) {
+        return "Note can be up to 300 characters";
+    }
+    return "";
+}
+
+export function validatePromptText(text = "") {
+    const length = text.trim().length;
+    if (length < 5 || length > 300) {
+        return "Prompt must be 5 to 300 characters";
+    }
+    return "";
+}
