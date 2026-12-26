@@ -210,3 +210,36 @@ export function validateUserStatus(body) {
   }
   return null;
 }
+
+// Saved quotes : a user bookmarks a published quote and can add a personal note.
+export function validateSavedQuote(body, isUpdate = false) {
+  const { quote_id, note } = body ?? {};
+  if (!isUpdate && !Number.isInteger(quote_id)) {
+    return "quote_id is required and must be a whole number";
+  }
+  if (isUpdate && note === undefined) {
+    return "Note is required";
+  }
+  if (note !== undefined && (typeof note !== "string" || note.trim().length > 300)) {
+    return "Note must be text up to 300 characters";
+  }
+  return null;
+}
+
+// Journal prompts : short questions the admin writes for the journal page.
+export function validatePrompt(body, isUpdate = false) {
+  const { prompt_text, status } = body ?? {};
+  if (!isUpdate && typeof prompt_text !== "string") {
+    return "Prompt text is required";
+  }
+  if (prompt_text !== undefined) {
+    const length = typeof prompt_text === "string" ? prompt_text.trim().length : 0;
+    if (length < 5 || length > 300) {
+      return "Prompt must be 5 to 300 characters";
+    }
+  }
+  if (status !== undefined && !QUOTE_STATUSES.includes(status)) {
+    return "Status must be published or draft";
+  }
+  return null;
+}
