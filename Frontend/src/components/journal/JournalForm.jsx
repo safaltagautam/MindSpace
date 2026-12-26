@@ -2,6 +2,7 @@ import { useState } from "react";
 import Alert from "../ui/Alert.jsx";
 import Button from "../ui/Button.jsx";
 import Textarea from "../ui/Textarea.jsx";
+import EntryImage from "./EntryImage.jsx";
 import MoodSelector from "./MoodSelector.jsx";
 import { createEntry, deleteEntry, updateEntry } from "../../api/journal.js";
 import { validateJournalEntry } from "../../utils/validators.js";
@@ -75,6 +76,12 @@ export default function JournalForm({ date, entry, onSaved }) {
                 onChange={(event) => setField("journal_text", event.target.value)}
                 error={errors.journal_text}
             />
+            {/* A picture needs a saved entry (it is stored against the entry id). */}
+            {entry ? (
+                <EntryImage entry={entry} onChanged={onSaved} />
+            ) : (
+                <p className="text-xs text-ink-soft">Save the entry first, then you can add a picture to it.</p>
+            )}
             <Alert type={message.type}>{message.text}</Alert>
             <div className="flex flex-wrap gap-2">
                 <Button type="submit" disabled={busy}>{entry ? "Update entry" : "Save entry"}</Button>
