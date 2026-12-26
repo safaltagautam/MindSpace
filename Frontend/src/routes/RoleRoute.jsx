@@ -21,5 +21,11 @@ export default function RoleRoute({ role }) {
         return <Navigate to="/forbidden" replace />;
     }
 
+    //  a profile picture is mandatory for users. Like in the class project it is
+    // uploaded from the Profile page, so until a user has one every other page redirects there.
+    if (user.role === "user" && !user.avatar_path && location.pathname !== "/profile") {
+        return <Navigate to="/profile" replace />;
+    }
+
     return <Outlet />;
 }
