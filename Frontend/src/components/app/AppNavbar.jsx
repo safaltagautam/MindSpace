@@ -1,6 +1,7 @@
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../../hooks/useAuth.js";
 import Container from "../layout/Container.jsx";
+import Avatar from "../ui/Avatar.jsx";
 import Button from "../ui/Button.jsx";
 
 const userLinks = [
@@ -10,14 +11,17 @@ const userLinks = [
     { to: "/water", label: "Water" },
     { to: "/calendar", label: "Calendar" },
     { to: "/stats", label: "Stats" },
+    { to: "/saved-quotes", label: "Saved" },
     { to: "/profile", label: "Profile" },
 ];
 
 const adminLinks = [
     { to: "/admin", label: "Dashboard", end: true },
     { to: "/admin/quotes", label: "Quotes" },
+    { to: "/admin/prompts", label: "Prompts" },
     { to: "/admin/stats", label: "Weekly stats" },
     { to: "/admin/accounts", label: "Accounts" },
+    { to: "/admin/profile", label: "Profile" },
 ];
 
 export default function AppNavbar() {
@@ -65,16 +69,15 @@ export default function AppNavbar() {
                         </NavLink>
                     ))}
                     {isAdmin ? (
-                        <Button variant="soft" onClick={handleLogout} className="min-h-9 px-4">
-                            Log out
-                        </Button>
+                        <>
+                            <Avatar user={user} size="sm" />
+                            <Button variant="soft" onClick={handleLogout} className="min-h-9 px-4">
+                                Log out
+                            </Button>
+                        </>
                     ) : (
-                        <Link
-                            to="/profile"
-                            aria-label="Open your profile"
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-sm font-bold text-white"
-                        >
-                            {(user?.name || "?").charAt(0).toUpperCase()}
+                        <Link to="/profile" aria-label="Open your profile">
+                            <Avatar user={user} size="sm" />
                         </Link>
                     )}
                 </nav>

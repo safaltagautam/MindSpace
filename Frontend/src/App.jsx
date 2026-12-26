@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import {
     BrowserRouter,
     Navigate,
@@ -15,21 +15,27 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import HowItWorks from "./pages/HowItWorks.jsx";
 import TermsAndConditions from "./pages/TermsAndConditions.jsx";
-import Dashboard from "./pages/Dashboard.jsx";
-import JournalPage from "./pages/JournalPage.jsx";
-import HabitsPage from "./pages/HabitsPage.jsx";
-import WaterPage from "./pages/WaterPage.jsx";
-import CalendarPage from "./pages/CalendarPage.jsx";
-import StatsPage from "./pages/StatsPage.jsx";
-import ProfilePage from "./pages/ProfilePage.jsx";
-import AdminDashboard from "./pages/AdminDashboard.jsx";
-import AdminQuotes from "./pages/AdminQuotes.jsx";
-import AdminStats from "./pages/AdminStats.jsx";
-import AdminAccounts from "./pages/AdminAccounts.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Forbidden from "./pages/Forbidden.jsx";
 import AppLayout from "./components/app/AppLayout.jsx";
 import RoleRoute from "./routes/RoleRoute.jsx";
+
+// Lazy loading: the code of each logged-in page is downloaded only when the page
+// is opened, so the first visit (landing, login, register) loads faster.
+const Dashboard = lazy(() => import("./pages/Dashboard.jsx"));
+const JournalPage = lazy(() => import("./pages/JournalPage.jsx"));
+const HabitsPage = lazy(() => import("./pages/HabitsPage.jsx"));
+const WaterPage = lazy(() => import("./pages/WaterPage.jsx"));
+const CalendarPage = lazy(() => import("./pages/CalendarPage.jsx"));
+const StatsPage = lazy(() => import("./pages/StatsPage.jsx"));
+const SavedQuotes = lazy(() => import("./pages/SavedQuotes.jsx"));
+const ProfilePage = lazy(() => import("./pages/ProfilePage.jsx"));
+const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
+const AdminQuotes = lazy(() => import("./pages/AdminQuotes.jsx"));
+const AdminPrompts = lazy(() => import("./pages/AdminPrompts.jsx"));
+const AdminStats = lazy(() => import("./pages/AdminStats.jsx"));
+const AdminAccounts = lazy(() => import("./pages/AdminAccounts.jsx"));
+const AdminProfile = lazy(() => import("./pages/AdminProfile.jsx"));
 
 function ScrollToTop() {
     const { pathname, hash } = useLocation();
@@ -58,6 +64,8 @@ export default function App() {
         <BrowserRouter>
             <AuthProvider>
                 <ScrollToTop />
+                {/* Shown while a lazy page is still being downloaded. */}
+                <Suspense fallback={<p className="p-10 text-center text-sm text-ink-soft">Loading page...</p>}>
                 <Routes>
                     <Route element={<Layout />}>
                         <Route path="/" element={<Home />} />
@@ -74,6 +82,7 @@ export default function App() {
                             <Route path="/water" element={<WaterPage />} />
                             <Route path="/calendar" element={<CalendarPage />} />
                             <Route path="/stats" element={<StatsPage />} />
+                            <Route path="/saved-quotes" element={<SavedQuotes />} />
                             <Route path="/profile" element={<ProfilePage />} />
                         </Route>
                     </Route>
@@ -81,8 +90,10 @@ export default function App() {
                         <Route element={<AppLayout />}>
                             <Route path="/admin" element={<AdminDashboard />} />
                             <Route path="/admin/quotes" element={<AdminQuotes />} />
+                            <Route path="/admin/prompts" element={<AdminPrompts />} />
                             <Route path="/admin/stats" element={<AdminStats />} />
                             <Route path="/admin/accounts" element={<AdminAccounts />} />
+                            <Route path="/admin/profile" element={<AdminProfile />} />
                         </Route>
                     </Route>
                     <Route element={<AuthLayout />}>
@@ -91,6 +102,7 @@ export default function App() {
                     </Route>
                     <Route path="*" element={<Navigate to="/not-found" replace />} />
                 </Routes>
+                </Suspense>
             </AuthProvider>
         </BrowserRouter>
     );
