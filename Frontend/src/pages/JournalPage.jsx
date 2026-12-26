@@ -3,14 +3,18 @@ import { useSearchParams } from "react-router-dom";
 import PageHeader from "../components/app/PageHeader.jsx";
 import GoalList from "../components/journal/GoalList.jsx";
 import JournalForm from "../components/journal/JournalForm.jsx";
+import PromptCard from "../components/journal/PromptCard.jsx";
 import QuoteCard from "../components/quotes/QuoteCard.jsx";
+import EmptyState from "../components/ui/EmptyState.jsx";
 import Alert from "../components/ui/Alert.jsx";
 import Card from "../components/ui/Card.jsx";
 import Input from "../components/ui/Input.jsx";
 import LoadingState from "../components/ui/LoadingState.jsx";
 import { useApi } from "../hooks/useApi.js";
+import { useDebounce } from "../hooks/useDebounce.js";
 import { listEntries } from "../api/journal.js";
 import { getQuoteOfTheDay } from "../api/stats.js";
+import emptyJournal from "../assets/empty-journal.svg";
 import { MOOD_COLORS, MOODS } from "../utils/constants.js";
 import { formatDate, todayString } from "../utils/dates.js";
 
@@ -21,7 +25,9 @@ export default function JournalPage() {
     const [notice, setNotice] = useState({ date: "", text: "" });
 
     const loadDay = useCallback(() => listEntries({ from: date, to: date }), [date]);
-    const loadAll = useCallback(() => listEntries({ search: search.trim() }), [search]);
+    // Search the API only after the user stops typing for a moment.
+    const debouncedSearch = useDebounce(search, 400);
+    const loadAll = useCallback(() => listEntries({ search: debouncedSearch.trim() }), [debouncedSearch]);
     const day = useApi(loadDay);
     const all = useApi(loadAll);
     const quote = useApi(getQuoteOfTheDay);
@@ -75,7 +81,13 @@ export default function JournalPage() {
                         <LoadingState loading={all.loading} error={all.error}>
                             <ul className="mt-3 divide-y divide-line">
                                 {all.data?.length === 0 && (
-                                    <li className="py-3 text-sm text-ink-soft">No entries found.</li>
+                                    <li>
+                                        <EmptyState
+                                            image={emptyJournal}
+                                            title="No entries found"
+                                            text="Write today's entry and it will show up here."
+                                        />
+                                    </li>
                                 )}
                                 {all.data?.slice(0, 10).map((item) => (
                                     <li key={item.id}>
@@ -102,8 +114,9 @@ export default function JournalPage() {
                     <Card>
                         <GoalList key={date} date={date} />
                     </Card>
+                    <PromptCard />
                     <LoadingState loading={quote.loading} error={quote.error}>
-                        <QuoteCard quote={quote.data?.quote} />
+                        <QuoteCard quote={quote.data?.quote} canSave />
                     </LoadingState>
                 </div>
             </div>
