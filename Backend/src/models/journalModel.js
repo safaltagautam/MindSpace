@@ -13,9 +13,17 @@ journal_text TEXT NOT NULL DEFAULT '',
 UNIQUE (user_id, entry_date)
 )
 `);
+  //  optional image attached to an entry (relative path in uploads/journal).
+  await pool.query(
+    "ALTER TABLE journal_entries ADD COLUMN IF NOT EXISTS image_path TEXT",
+  );
 }
 
-const COLUMNS = "id, user_id, entry_date, mood, gratitude_note, journal_text";
+// The image path is not sent to the browser.
+// The client only gets a has_image flag and loads the image through the API.
+// The API checks that the entry belongs to the logged-in user.
+const COLUMNS =
+  "id, user_id, entry_date, mood, gratitude_note, journal_text, (image_path IS NOT NULL) AS has_image";
 
 export async function findEntries(userId, { search, from, to }) {
   const conditions = ["user_id = $1"];
@@ -80,6 +88,27 @@ export async function removeEntry(id, userId) {
   const result = await pool.query(
     `DELETE FROM journal_entries WHERE id = $1 AND user_id = $2 RETURNING ${COLUMNS}`,
     [id, userId],
+  );
+  return result.rows[0];
+}
+
+// Returns the image path of one entry, or undefined.
+// Checks the user ID to prevent access to other users' pictures.
+export async function findEntryImagePath(id, userId) {
+  const result = await pool.query(
+    "SELECT image_path FROM journal_entries WHERE id = $1 AND user_id = $2",
+    [id, userId],
+  );
+  return result.rows[0]?.image_path;
+}
+
+// Saves (or clears, when imagePath is null) the image of one entry.
+export async function setEntryImage(id, userId, imagePath) {
+  const result = await pool.query(
+    `UPDATE journal_entries SET image_path = $1
+WHERE id = $2 AND user_id = $3
+RETURNING ${COLUMNS}`,
+    [imagePath, id, userId],
   );
   return result.rows[0];
 }

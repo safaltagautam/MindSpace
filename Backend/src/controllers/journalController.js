@@ -2,12 +2,15 @@ import { AppError } from "../utils/AppError.js";
 import { getId } from "../utils/getId.js";
 import { validateJournal, isValidDate } from "../utils/validator.js";
 import { todayString } from "../utils/dates.js";
+import { removeUpload, uploadPath } from "../utils/files.js";
 import {
   findEntries,
   findEntryById,
   insertEntry,
   updateEntry,
   removeEntry,
+  findEntryImagePath,
+  setEntryImage,
 } from "../models/journalModel.js";
 
 export async function getEntries(req, res) {
@@ -65,9 +68,60 @@ export async function updateEntryById(req, res) {
 }
 
 export async function deleteEntry(req, res) {
-  const entry = await removeEntry(getId(req), req.user.id);
+  const id = getId(req);
+  // Read the image path first: after the delete the row (and path) is gone.
+  const imagePath = await findEntryImagePath(id, req.user.id);
+  const entry = await removeEntry(id, req.user.id);
   if (!entry) {
     throw new AppError("Journal entry not found", 404);
   }
+  await removeUpload(imagePath);
   res.json({ message: "Journal entry deleted", entry });
+}
+
+
+// Attaches a picture to an entry, or replaces the existing one.
+export async function uploadEntryImage(req, res) {
+  if (!req.file) {
+    throw new AppError("Choose an image to upload", 400);
+  }
+  const newPath = `journal/${req.file.filename}`;
+  try {
+    const id = getId(req);
+    const oldPath = await findEntryImagePath(id, req.user.id);
+    const entry = await setEntryImage(id, req.user.id, newPath);
+    if (!entry) {
+      // Entry does not exist (or is not theirs): the saved file must go.
+      throw new AppError("Journal entry not found", 404);
+    }
+    await removeUpload(oldPath);
+    res.json({ message: "Image added to entry", entry });
+  } catch (error) {
+    await removeUpload(newPath);
+    throw error;
+  }
+}
+
+// DELETE /api/journal/:id/image
+export async function deleteEntryImage(req, res) {
+  const id = getId(req);
+  const oldPath = await findEntryImagePath(id, req.user.id);
+  const entry = await setEntryImage(id, req.user.id, null);
+  if (!entry) {
+    throw new AppError("Journal entry not found", 404);
+  }
+  await removeUpload(oldPath);
+  res.json({ message: "Image removed from entry", entry });
+}
+
+// GET /api/journal/:id/image
+// Journal pictures are private, so they are NOT served as public static
+// files. This route checks ownership and then streams the file.
+export async function getEntryImage(req, res) {
+  const imagePath = await findEntryImagePath(getId(req), req.user.id);
+  if (!imagePath) {
+    throw new AppError("This entry has no image", 404);
+  }
+  res.setHeader("Cache-Control", "private, max-age=3600");
+  res.sendFile(uploadPath(imagePath));
 }
