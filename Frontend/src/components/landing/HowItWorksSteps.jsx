@@ -27,7 +27,7 @@ export default function HowItWorksSteps() {
                 </p>
                 <ol className="mt-8 grid gap-8 md:grid-cols-3">
                     {steps.map((step, index) => (
-                        <li key={step.title} className="border-t border-brand-600 pt-4">
+                             <li key={step.title}>
                             <p className="text-xs text-ink-soft">Step {index + 1}</p>
                             <h3 className="mt-2 text-base font-semibold text-ink">{step.title}</h3>
                             <p className="mt-2 text-sm leading-6 text-ink-soft">{step.text}</p>
