@@ -1,4 +1,5 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000")
+// Same variable name as the class project (.env -> VITE_API_URL).
+export const API_BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8000")
     .replace(/\/$/, "");
 
 export async function request(path, options = {}) {
@@ -16,11 +17,14 @@ export async function request(path, options = {}) {
         query = text ? `?${text}` : "";
     }
 
+   // For file uploads, let the browser set Content-Type automatically.
+    const isForm = body instanceof FormData;
+
     const response = await fetch(`${API_BASE_URL}${path}${query}`, {
         method,
         credentials: "include",
-        headers: body === undefined ? undefined : { "Content-Type": "application/json" },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        headers: body === undefined || isForm ? undefined : { "Content-Type": "application/json" },
+        body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     });
 
     const data = await response.json().catch(() => ({}));
