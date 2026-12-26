@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { AuthContext } from "./AuthContext.js";
 import {
     getCurrentUser,
     loginUser,
     logoutUser,
     registerUser,
 } from "../api/auth.js";
-import { AuthContext } from "./AuthContext.js";
+
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
 
+    
     const refreshUser = useCallback(async () => {
         try {
             const response = await getCurrentUser();
@@ -43,7 +45,7 @@ export function AuthProvider({ children }) {
 
     const login = useCallback(async (credentials) => {
         const response = await loginUser(credentials);
-
+        
         let account;
         try {
             account = await getCurrentUser();
