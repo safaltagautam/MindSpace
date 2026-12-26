@@ -98,7 +98,7 @@ export default function Dashboard() {
             </LoadingState>
 
             <LoadingState loading={quote.loading} error={quote.error}>
-                <QuoteCard quote={quote.data?.quote} />
+                <QuoteCard quote={quote.data?.quote} canSave />
             </LoadingState>
         </div>
     );
