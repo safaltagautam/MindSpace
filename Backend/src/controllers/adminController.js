@@ -1,5 +1,7 @@
 import { AppError } from "../utils/AppError.js";
 import { getId } from "../utils/getId.js";
+import { removeUpload } from "../utils/files.js";
+import { findUploadPaths } from "../models/userModel.js";
 import { addDays, mondayOf, todayString } from "../utils/dates.js";
 import { isValidDate, validateUserStatus } from "../utils/validator.js";
 import {
@@ -83,6 +85,9 @@ export async function deleteUserById(req, res) {
   if (target.role === "admin") {
     throw new AppError("Admin accounts cannot be deleted here", 403);
   }
+  // Collect the user's uploaded files first, because the rows are gone after the delete.
+  const files = await findUploadPaths(id);
   const user = await removeUser(id);
+  await Promise.all(files.map(removeUpload));
   res.json({ message: "Account deleted", user });
 }
