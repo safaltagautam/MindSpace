@@ -1,3 +1,4 @@
+import Avatar from "../ui/Avatar.jsx";
 import Card from "../ui/Card.jsx";
 import { useAuth } from "../../hooks/useAuth.js";
 import { formatDateTime } from "../../utils/dates.js";
@@ -12,7 +13,8 @@ export default function AccountStrip() {
     ];
 
     return (
-        <Card className="grid gap-4 sm:grid-cols-3">
+        <Card className="grid items-center gap-4 sm:grid-cols-[auto_repeat(3,1fr)]">
+            <Avatar user={user} size="md" />
             {items.map((item) => (
                 <div key={item.label}>
                     <p className="text-xs font-medium text-ink-soft">{item.label}</p>

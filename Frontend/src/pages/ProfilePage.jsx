@@ -10,6 +10,7 @@ import Input from "../components/ui/Input.jsx";
 import LoadingState from "../components/ui/LoadingState.jsx";
 import PasswordInput from "../components/ui/PasswordInput.jsx";
 import Toggle from "../components/ui/Toggle.jsx";
+import AvatarUploader from "../components/profile/AvatarUploader.jsx";
 import { useAuth } from "../hooks/useAuth.js";
 import { useApi } from "../hooks/useApi.js";
 import { deleteAccount, updateProfile } from "../api/auth.js";
@@ -157,6 +158,17 @@ export default function ProfilePage() {
                 </form>
 
                 <div className="space-y-6">
+                    <Card className="space-y-4">
+                        <h2 className="text-base font-bold">Profile picture</h2>
+                        {/* Shown until the user uploads a picture (it is mandatory for users). */}
+                        {!user.avatar_path && (
+                            <Alert type="error">
+                                Add a profile picture to continue. The rest of MindSpace opens as soon as it is uploaded.
+                            </Alert>
+                        )}
+                        <AvatarUploader />
+                    </Card>
+
                     <Card>
                         <h2 className="text-base font-bold">Your progress</h2>
                         <LoadingState loading={summary.loading} error={summary.error}>

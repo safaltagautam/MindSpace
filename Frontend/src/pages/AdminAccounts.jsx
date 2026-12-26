@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import PageHeader from "../components/app/PageHeader.jsx";
 import Alert from "../components/ui/Alert.jsx";
+import Avatar from "../components/ui/Avatar.jsx";
 import Button from "../components/ui/Button.jsx";
 import Card from "../components/ui/Card.jsx";
 import ConfirmDialog from "../components/ui/ConfirmDialog.jsx";
@@ -74,7 +75,12 @@ export default function AdminAccounts() {
                                 )}
                                 {users?.map((person) => (
                                     <tr key={person.id} className="border-t border-line">
-                                        <td className="py-3 font-semibold">{person.name}</td>
+                                        <td className="py-3 font-semibold">
+                                            <div className="flex items-center gap-3">
+                                                <Avatar user={person} size="sm" />
+                                                {person.name}
+                                            </div>
+                                        </td>
                                         <td className="py-3 text-ink-soft">{person.email}</td>
                                         <td className="py-3 text-ink-soft">{formatDate(person.created_at)}</td>
                                         <td className="py-3">
