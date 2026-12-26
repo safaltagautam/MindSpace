@@ -16,8 +16,14 @@ import {
   findByEmail,
   updateUser,
   deleteUser,
+  findUploadPaths,
 } from "../models/userModel.js";
+import { removeUpload } from "../utils/files.js";
 
+// Sign-up has no picture field (same as the class project). The profile picture
+// is mandatory for users, but it is uploaded right after the first login with
+// PUT /api/profile/avatar, and the frontend keeps users on the Profile page until
+// they have one.
 export async function register(req, res) {
   const error = validateRegister(req.body);
   if (error) {
@@ -63,6 +69,7 @@ export async function login(req, res) {
       name: user.name,
       email: user.email,
       role: user.role,
+      avatar_path: user.avatar_path,
     },
   });
 }
@@ -99,7 +106,10 @@ export async function deleteMe(req, res) {
   if (!passwordMatches) {
     throw new AppError("Incorrect password", 401);
   }
+  
+  const files = await findUploadPaths(req.user.id);
   await deleteUser(req.user.id);
+  await Promise.all(files.map(removeUpload));
   res.clearCookie(COOKIE_NAME, clearCookieOptions);
   res.json({ message: "Account and all its data deleted" });
 }
