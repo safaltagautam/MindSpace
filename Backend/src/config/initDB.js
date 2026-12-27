@@ -6,6 +6,8 @@ import { createGoalsTable } from "../models/goalModel.js";
 import { seedAdmin } from "./seedAdmin.js";
 import { createWaterTable } from "../models/waterModel.js";
 import { createQuotesTable, seedQuotes } from "../models/quoteModel.js";
+import { createSavedQuotesTable } from "../models/savedQuoteModel.js";
+import { createPromptsTable, seedPrompts } from "../models/promptModel.js";
 
 export async function initDb() {
   await ensureDatabase();
@@ -18,6 +20,9 @@ export async function initDb() {
   await createWaterTable();
   await createQuotesTable();
   await seedQuotes();
+  await createSavedQuotesTable();
+  await createPromptsTable();
+  await seedPrompts();
   await seedAdmin();
 
 }

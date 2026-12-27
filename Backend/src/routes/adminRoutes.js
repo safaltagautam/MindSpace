@@ -5,7 +5,7 @@ import {
   getUsers,
   setUserStatus,
   deleteUserById,
-} from "../controller/adminController.js";
+} from "../controllers/adminController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();

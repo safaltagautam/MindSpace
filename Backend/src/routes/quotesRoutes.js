@@ -6,7 +6,7 @@ import {
   createQuote,
   updateQuoteById,
   deleteQuote,
-} from "../controller/quotesController.js";
+} from "../controllers/quotesController.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
 
 const router = Router();

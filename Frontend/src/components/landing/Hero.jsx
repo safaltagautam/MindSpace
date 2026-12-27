@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import Container from "../layout/Container.jsx";
 import Button from "../ui/Button.jsx";
 import MoodPicker from "./MoodPicker.jsx";
-import CheckInCard from "./CheckInCard.jsx";
-import WaterCard from "./WaterCard.jsx";
+import heroImage from "../../assets/hero.jpg";
 
 export default function Hero() {
     return (
@@ -33,10 +32,11 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div className="mx-auto flex w-full max-w-md flex-col gap-4 lg:mx-0 lg:max-w-sm lg:justify-self-end">
-                    <CheckInCard />
-                    <WaterCard />
-                </div>
+                <img
+                    src={heroImage}
+                    alt="A weekly tracker notebook with rows for water, mood and journal"
+                    className="mx-auto aspect-[9/10] w-full max-w-md rounded-sm object-cover lg:mx-0 lg:justify-self-end"
+                />
             </Container>
         </section>
     );

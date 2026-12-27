@@ -16,7 +16,7 @@ export async function findOverview() {
 
 export async function findRecentSignups(limit) {
   const result = await pool.query(
-    `SELECT id, name, email, created_at FROM users
+    `SELECT id, name, email, avatar_path, created_at FROM users
 WHERE role = 'user'
 ORDER BY created_at DESC, id DESC
 LIMIT $1`,
@@ -53,7 +53,7 @@ GROUP BY entry_date`,
 
 export async function findUsers(search) {
   const result = await pool.query(
-    `SELECT id, name, email, role, status, created_at FROM users
+    `SELECT id, name, email, role, status, avatar_path, created_at FROM users
 WHERE role = 'user'
 AND ($1::text IS NULL OR name ILIKE '%' || $1 || '%' OR email ILIKE '%' || $1 || '%')
 ORDER BY created_at DESC, id DESC`,

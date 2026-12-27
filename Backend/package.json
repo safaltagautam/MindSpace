@@ -1,7 +1,7 @@
 {
   "name": "mindspace-backend",
-  "version": "0.1.0",
-  "description": "MindSpace - Journal, Habits, Wellbeing (Sprint 1 backend)",
+  "version": "0.5.0",
+  "description": "MindSpace - Journal, Habits, Wellbeing (Sprint 5 backend)",
   "license": "ISC",
   "author": "Safalta Gautam",
   "type": "module",
@@ -19,6 +19,7 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.3",
+    "multer": "^2.0.2",
     "pg": "^8.16.3"
   },
   "devDependencies": {

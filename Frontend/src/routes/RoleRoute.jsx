@@ -1,5 +1,5 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { useAuth } from "../context/AuthContext.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 
 export default function RoleRoute({ role }) {
     const { user, isLoading } = useAuth();
@@ -19,6 +19,12 @@ export default function RoleRoute({ role }) {
 
     if (user.role !== role) {
         return <Navigate to="/forbidden" replace />;
+    }
+
+    //  a profile picture is mandatory for users. Like in the class project it is
+    // uploaded from the Profile page, so until a user has one every other page redirects there.
+    if (user.role === "user" && !user.avatar_path && location.pathname !== "/profile") {
+        return <Navigate to="/profile" replace />;
     }
 
     return <Outlet />;

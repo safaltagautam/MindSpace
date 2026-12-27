@@ -21,10 +21,16 @@ CHECK (daily_water_target BETWEEN 1 AND 30),
 created_at TIMESTAMP NOT NULL DEFAULT NOW()
 )
 `);
+  //  profile picture. ALTER ... IF NOT EXISTS upgrades a database that
+  // was created in Sprint 4 without losing any users. We store only a relative
+  // path such as "avatars/<uuid>.jpg", never the image itself.
+  await pool.query(
+    "ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_path TEXT",
+  );
 }
 
 const PUBLIC_COLUMNS =
-  "id, name, email, role, status, theme_mode, ambience, daily_water_target, created_at";
+  "id, name, email, role, status, theme_mode, ambience, daily_water_target, avatar_path, created_at";
 
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [
@@ -39,14 +45,42 @@ export async function findById(id) {
   );
   return result.rows[0];
 }
-export async function createUser(name, email, passwordHash, role = "user") {
+// avatarPath is optional so the seeded admin can still be created without a picture.
+export async function createUser(
+  name,
+  email,
+  passwordHash,
+  role = "user",
+  avatarPath = null,
+) {
   const result = await pool.query(
-    `INSERT INTO users (name, email, password_hash, role)
-VALUES ($1, $2, $3, $4)
+    `INSERT INTO users (name, email, password_hash, role, avatar_path)
+VALUES ($1, $2, $3, $4, $5)
 RETURNING ${PUBLIC_COLUMNS}`,
-    [name, email, passwordHash, role],
+    [name, email, passwordHash, role, avatarPath],
   );
   return result.rows[0];
+}
+
+// Saves (or clears, when avatarPath is null) the profile picture of one user.
+export async function setAvatar(id, avatarPath) {
+  const result = await pool.query(
+    `UPDATE users SET avatar_path = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [avatarPath, id],
+  );
+  return result.rows[0];
+}
+
+// Gets all files uploaded by a user, including profile and journal images.
+// Called before deleting an account to remove these files from storage too.
+export async function findUploadPaths(userId) {
+  const result = await pool.query(
+    `SELECT avatar_path AS path FROM users WHERE id = $1
+UNION ALL
+SELECT image_path FROM journal_entries WHERE user_id = $1`,
+    [userId],
+  );
+  return result.rows.map((row) => row.path).filter(Boolean);
 }
 
 

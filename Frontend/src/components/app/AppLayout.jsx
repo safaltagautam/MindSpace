@@ -1,5 +1,5 @@
 import { Outlet } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext.jsx";
+import { useAuth } from "../../hooks/useAuth.js";
 import AppNavbar from "./AppNavbar.jsx";
 import Container from "../layout/Container.jsx";
 
